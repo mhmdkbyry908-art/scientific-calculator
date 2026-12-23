@@ -30,7 +30,7 @@
 ## 📸 Screenshots
 
 <p align="center">
-  <img src="Screenshot%20.png" width="47%" alt="Scientific Calculator Screenshot 1" />
+  <img src="Screenshot-1.png" width="47%" alt="Scientific Calculator Screenshot 1" />
   <img src="screenshot-2.png" width="47%" alt="Scientific Calculator Screenshot 2" />
 </p>
 
