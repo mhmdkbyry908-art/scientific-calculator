@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <div class="calc">
+
+        <div class="header">
+            <h2>SCIENTIFIC <span>CALC</span></h2>
+            <div class="header-actions">
+                <label class="theme-control" for="themeSelect">
+                    <i class="fa-solid fa-palette" aria-hidden="true"></i>
+                    <select id="themeSelect" aria-label="Choose calculator theme">
+                        <option value="midnight">Midnight</option>
+                        <option value="light">Light</option>
+                        <option value="emerald">Emerald</option>
+                        <option value="rose">Rose</option>
+                    </select>
+                </label>
+                <i class="fa-solid fa-calculator calculator-icon" aria-hidden="true"></i>
+            </div>
+        </div>
+
+        <div class="display">
+            <span class="hint">CALCULATION</span>
+            <input type="text" placeholder="Enter" id="inp">
+        </div>
+
+        <div class="buttons">
+
+            <!-- Row 1 -->
+            <button class="clear" onclick="clearInp()">
+                <i class="fa-solid fa-trash-can"></i>
+            </button>
+
+            <button class="special" onclick="backspace()">
+                <i class="fa-solid fa-delete-left"></i>
+            </button>
+
+            <button class="parantez" onclick="parentheses('(')">(</button>
+            <button class="parantez" onclick="parentheses(')')">)</button>
+            <button class="operator" onclick="_op('%')">%</button>
+
+            <!-- Row 2 -->
+            <button class="scientific" onclick="scientific('sin')">sin</button>
+            <button class="scientific" onclick="scientific('cos')">cos</button>
+            <button class="scientific" onclick="scientific('tan')">tan</button>
+            <button class="scientific" onclick="scientific('log')">log</button>
+            <button class="scientific" onclick="scientific('ln')">ln</button>
+
+            <!-- Row 3 -->
+            <button onclick="numbers(this)" class="num">7</button>
+            <button onclick="numbers(this)" class="num">8</button>
+            <button onclick="numbers(this)" class="num">9</button>
+            <button class="operator" onclick="_op('÷')">÷</button>
+            <button class="scientific" onclick="scientific('x²')">x²</button>
+
+            <!-- Row 4 -->
+            <button onclick="numbers(this)" class="num">4</button>
+            <button onclick="numbers(this)" class="num">5</button>
+            <button onclick="numbers(this)" class="num">6</button>
+            <button class="operator" onclick="_op('×')">×</button>
+            <button class="scientific" onclick="scientific('√')">√</button>
+
+            <!-- Row 5 -->
+            <button onclick="numbers(this)" class="num">1</button>
+            <button onclick="numbers(this)" class="num">2</button>
+            <button onclick="numbers(this)" class="num">3</button>
+            <button class="operator" onclick="_op('−')">−</button>
+            <button class="equal operator" onclick="sum()">
+                <i class="fa-solid fa-equals"></i>
+            </button>
+
+            <!-- Row 6 -->
+            <button onclick="numbers(this)" class="wide num">0</button>
+            <button onclick="decimal()">.</button>
+            <button class="operator" onclick="_op('+')">+</button>
+            <button class="scientific" onclick="scientific('π')">π</button>
+
+        </div>
+
+        <div class="footer">
+            POWERED BY MOHAMMAD KABIRI
+        </div>
+
+    </div>
+
+    <script>
+        (() => {
+            const themeSelect = document.querySelector('#themeSelect');
+            const savedTheme = localStorage.getItem('calculator-theme') || 'midnight';
+            const availableThemes = ['midnight', 'light', 'emerald', 'rose'];
+            const initialTheme = availableThemes.includes(savedTheme) ? savedTheme : 'midnight';
+
+            document.body.dataset.theme = initialTheme;
+            themeSelect.value = initialTheme;
+
+            themeSelect.addEventListener('change', () => {
+                const selectedTheme = themeSelect.value;
+                document.body.dataset.theme = selectedTheme;
+                localStorage.setItem('calculator-theme', selectedTheme);
+            });
+        })();
+    </script>
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
