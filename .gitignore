@@ -6,3 +6,6 @@ android/.idea/
 *.log
 .DS_Store
 local.properties
+
+# Private Android signing key
+release-key.jks
