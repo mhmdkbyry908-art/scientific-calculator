@@ -39,33 +39,75 @@
 
 ## 📖 About The Project
 
-**Scientific Calculator** is a modern and responsive calculator
-developed using pure HTML, CSS and Vanilla JavaScript.
+**Scientific Calculator** is a modern and responsive calculator developed using pure HTML, CSS and Vanilla JavaScript.
 
-The project combines mathematical functionality with a modern
-glassmorphism-inspired interface, providing a clean and
-user-friendly experience.
+The project combines mathematical functionality with a modern glassmorphism-inspired interface, providing a clean and user-friendly experience.
 
-Using **Capacitor**, the web application has also been converted
-into a native Android application.
+Using **Capacitor**, the web application has also been converted into an Android application.
+
+The latest interface introduces a redesigned mobile experience, customizable themes, standard and scientific calculation modes, and calculation history.
 
 ---
 
 ## ✨ Features
 
-- ➕ Basic mathematical operations
-- 🔢 Scientific calculations
-- 📐 Trigonometric functions
-- 📊 Percentage calculations
-- √ Square root calculations
-- 🧮 Mathematical expressions
-- ⌨️ Keyboard support
-- 🎨 Modern glassmorphism-inspired design
-- 📱 Responsive user interface
-- 🤖 Android application using Capacitor
-- 🌐 Web browser support
-- ⚡ Built with Vanilla JavaScript
-- 📦 Automated Android build using GitHub Actions
+### 🧮 Calculator
+
+- Basic mathematical operations
+- Scientific calculations
+- Trigonometric functions
+- Percentage calculations
+- Square root calculations
+- Mathematical expressions
+- Parentheses support
+- Keyboard support
+- Live calculation preview
+- Standard and scientific modes
+
+### 🎨 User Interface
+
+- Modern glassmorphism-inspired design
+- 10 customizable themes
+- Responsive layout
+- Mobile-friendly controls
+- Full-screen mobile-oriented interface
+- Hidden scientific functions
+- Interactive theme selection
+- Improved button responsiveness
+- Clean and minimal design
+
+### 📜 Calculation History
+
+- Automatic calculation history
+- Persistent history using LocalStorage
+- Reuse previous calculations
+- Delete individual history items
+- Clear all history
+- Dedicated history panel
+
+### 📱 Cross-Platform
+
+- Android application using Capacitor
+- Web browser support
+- Automated Android build using GitHub Actions
+- Vanilla JavaScript without frontend frameworks
+
+---
+
+## 🎨 Available Themes
+
+| Theme | Style |
+|---|---|
+| 🌌 Midnight Blue | Deep blue |
+| 💚 Emerald | Green |
+| ⚫ Graphite | Dark neutral |
+| ☕ Mocha | Warm brown |
+| 💜 Royal Violet | Purple |
+| 🌊 Ocean Teal | Blue-green |
+| 🌹 Rosewood | Warm rose |
+| ❄️ Arctic Light | Light |
+| 🏜️ Sandstone | Warm light |
+| 🌲 Forest | Deep green |
 
 ---
 
@@ -76,6 +118,7 @@ into a native Android application.
 | HTML5 | Application structure |
 | CSS3 | Styling and responsive design |
 | JavaScript | Calculator logic |
+| LocalStorage | Persistent preferences and history |
 | Capacitor | Android application integration |
 | Android Studio | Android development |
 | Gradle | Android build system |
@@ -86,19 +129,27 @@ into a native Android application.
 
 ## 📱 Android Application
 
-The Android version of this calculator is built using
-Capacitor and the native Android project structure.
+The Android version of this calculator is built using Capacitor and the native Android project structure.
 
-### Download
+Enjoy the calculator on your Android device with a mobile-oriented interface and customizable themes.
+
+### 📥 Download Latest Version
 
 <p align="center">
   <a href="https://github.com/mhmdkbyry908-art/scientific-calculator/releases/latest">
-    <img src="https://img.shields.io/badge/Download-Android%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" />
+    <img src="https://img.shields.io/badge/Download-Latest%20Android%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" />
   </a>
 </p>
 
-Download the latest APK from the Releases section and
-install it on your Android device.
+<p align="center">
+  <a href="https://github.com/mhmdkbyry908-art/scientific-calculator/releases">
+    <img src="https://img.shields.io/badge/View-All%20Releases-181717?style=for-the-badge&logo=github&logoColor=white" />
+  </a>
+</p>
+
+Download the APK attached to the latest release and install it on your Android device.
+
+The latest release page provides access to the newest published Android version without requiring changes to this README for every update.
 
 ---
 
@@ -121,7 +172,8 @@ scientific-calculator/
 │
 ├── .github/
 │   └── workflows/
-│       └── android.yml
+│       ├── android.yml
+│       └── pages.yml
 │
 ├── android/
 │   └── Native Android project
@@ -138,7 +190,7 @@ scientific-calculator/
 │   │
 │   └── index.html
 │
-├── Screenshot .png
+├── screenshot-1.png
 ├── screenshot-2.png
 ├── .gitignore
 ├── capacitor.config.json
@@ -154,115 +206,4 @@ scientific-calculator/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/mhmdkbyry908-art/scientific-calculator.git
-```
-
-### 2. Enter the project directory
-
-```bash
-cd scientific-calculator
-```
-
-### 3. Install dependencies
-
-```bash
-npm install
-```
-
-### 4. Run the web application
-
-Open the following file in your browser:
-
-```text
-www/index.html
-```
-
----
-
-## 📲 Build Android Application
-
-Sync the web application with the Android project:
-
-```bash
-npx cap sync android
-```
-
-Open the Android project:
-
-```bash
-npx cap open android
-```
-
-Then build the application using Android Studio or Gradle.
-
----
-
-## ⚙️ GitHub Actions
-
-This project uses GitHub Actions to automate the Android
-application build process.
-
-The workflow includes:
-
-- Setting up the Java environment
-- Preparing Gradle
-- Building the release APK
-- Using configured signing credentials
-- Uploading the generated APK as a workflow artifact
-
----
-
-## 🎯 Project Goals
-
-This project was created to:
-
-- Practice Vanilla JavaScript
-- Improve mathematical logic implementation
-- Develop responsive user interfaces
-- Explore Android application development
-- Learn Capacitor integration
-- Understand APK signing
-- Learn CI/CD with GitHub Actions
-- Build a complete cross-platform application
-
----
-
-## 👨‍💻 Developer
-
-**Mohammad Kabiri**
-
-Front-End Developer
-
-Passionate about creating modern, responsive and
-interactive web applications.
-
-<p align="left">
-  <a href="https://github.com/mhmdkbyry908-art">
-    <img src="https://img.shields.io/badge/GitHub-Mohammad%20Kabiri-181717?style=for-the-badge&logo=github&logoColor=white" />
-  </a>
-  <a href="https://instagram.com/Mohammadkabiri_web">
-    <img src="https://img.shields.io/badge/Instagram-Mohammadkabiri__web-E4405F?style=for-the-badge&logo=instagram&logoColor=white" />
-  </a>
-</p>
-
----
-
-## 🤝 Connect With Me
-
-- GitHub: [mhmdkbyry908-art](https://github.com/mhmdkbyry908-art)
-- Instagram: [Mohammadkabiri_web](https://instagram.com/Mohammadkabiri_web)
-
----
-
-## ⭐ Support
-
-If you like this project, consider giving it a star
-on GitHub.
-
-It helps me continue building and improving projects.
-
-<p align="center">
-  <b>Designed & Developed by Mohammad Kabiri</b>
-  <br>
-  Made with ❤️ using JavaScript
-</p>
+git clone https://github.com/mhmdkbyry908
