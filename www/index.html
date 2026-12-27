@@ -3,114 +3,620 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <meta name="theme-color" content="#111827">
+
+    <meta name="description" content="Modern Scientific Calculator">
+
     <title>Scientific Calculator</title>
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
-<body>
+<body data-theme="midnight">
 
-    <div class="calc">
+    <main class="calc" id="calculator">
 
-        <div class="header">
-            <h2>SCIENTIFIC <span>CALC</span></h2>
-            <div class="header-actions">
-                <label class="theme-control" for="themeSelect">
-                    <i class="fa-solid fa-palette" aria-hidden="true"></i>
-                    <select id="themeSelect" aria-label="Choose calculator theme">
-                        <option value="midnight">Midnight</option>
-                        <option value="light">Light</option>
-                        <option value="emerald">Emerald</option>
-                        <option value="rose">Rose</option>
-                    </select>
-                </label>
-                <i class="fa-solid fa-calculator calculator-icon" aria-hidden="true"></i>
+        <!-- Header -->
+
+        <header class="header">
+
+            <div class="brand">
+                <i class="fa-solid fa-calculator calculator-icon"></i>
+
+                <h2>
+                    SCIENTIFIC <span>CALC</span>
+                </h2>
             </div>
-        </div>
 
-        <div class="display">
-            <span class="hint">CALCULATION</span>
-            <input type="text" placeholder="Enter" id="inp">
-        </div>
+            <div class="header-actions">
 
-        <div class="buttons">
+                <button type="button" class="header-btn" id="historyToggle" aria-label="Open history"
+                    aria-expanded="false">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </button>
 
-            <!-- Row 1 -->
-            <button class="clear" onclick="clearInp()">
+                <button type="button" class="header-btn" id="themeToggle" aria-label="Change theme"
+                    aria-expanded="false">
+                    <i class="fa-solid fa-palette"></i>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Calculator Display -->
+
+        <section class="display">
+
+            <div class="display-header">
+
+                <span class="hint">
+                    CALCULATION
+                </span>
+
+                <span class="mode-indicator" id="modeIndicator">
+                    STANDARD
+                </span>
+
+            </div>
+
+            <input type="text" placeholder="Enter" id="inp" autocomplete="off" spellcheck="false"
+                aria-label="Calculation input">
+
+            <div id="preview" aria-live="polite"></div>
+
+        </section>
+
+
+        <!-- Scientific Mode Toggle -->
+
+        <button type="button" class="mode-toggle" id="modeToggle" aria-expanded="false">
+            <div class="mode-toggle-content">
+
+                <i class="fa-solid fa-flask"></i>
+
+                <span id="modeText">
+                    Scientific Mode
+                </span>
+
+            </div>
+
+            <i class="fa-solid fa-chevron-down" id="modeArrow"></i>
+        </button>
+
+
+        <!-- Calculator Buttons -->
+
+        <div class="buttons" id="calculatorButtons">
+
+            <!-- Main Controls -->
+
+            <button type="button" class="clear" onclick="clearInp()" aria-label="Clear">
                 <i class="fa-solid fa-trash-can"></i>
             </button>
 
-            <button class="special" onclick="backspace()">
+            <button type="button" class="special" onclick="backspace()" aria-label="Backspace">
                 <i class="fa-solid fa-delete-left"></i>
             </button>
 
-            <button class="parantez" onclick="parentheses('(')">(</button>
-            <button class="parantez" onclick="parentheses(')')">)</button>
-            <button class="operator" onclick="_op('%')">%</button>
+            <button type="button" class="parantez" onclick="parentheses('(')">
+                (
+            </button>
 
-            <!-- Row 2 -->
-            <button class="scientific" onclick="scientific('sin')">sin</button>
-            <button class="scientific" onclick="scientific('cos')">cos</button>
-            <button class="scientific" onclick="scientific('tan')">tan</button>
-            <button class="scientific" onclick="scientific('log')">log</button>
-            <button class="scientific" onclick="scientific('ln')">ln</button>
+            <button type="button" class="parantez" onclick="parentheses(')')">
+                )
+            </button>
 
-            <!-- Row 3 -->
-            <button onclick="numbers(this)" class="num">7</button>
-            <button onclick="numbers(this)" class="num">8</button>
-            <button onclick="numbers(this)" class="num">9</button>
-            <button class="operator" onclick="_op('÷')">÷</button>
-            <button class="scientific" onclick="scientific('x²')">x²</button>
+            <button type="button" class="operator" onclick="_op('%')">
+                %
+            </button>
 
-            <!-- Row 4 -->
-            <button onclick="numbers(this)" class="num">4</button>
-            <button onclick="numbers(this)" class="num">5</button>
-            <button onclick="numbers(this)" class="num">6</button>
-            <button class="operator" onclick="_op('×')">×</button>
-            <button class="scientific" onclick="scientific('√')">√</button>
 
-            <!-- Row 5 -->
-            <button onclick="numbers(this)" class="num">1</button>
-            <button onclick="numbers(this)" class="num">2</button>
-            <button onclick="numbers(this)" class="num">3</button>
-            <button class="operator" onclick="_op('−')">−</button>
-            <button class="equal operator" onclick="sum()">
+            <!-- Scientific Functions -->
+
+            <button type="button" class="scientific scientific-function" onclick="scientific('sin')">
+                sin
+            </button>
+
+            <button type="button" class="scientific scientific-function" onclick="scientific('cos')">
+                cos
+            </button>
+
+            <button type="button" class="scientific scientific-function" onclick="scientific('tan')">
+                tan
+            </button>
+
+            <button type="button" class="scientific scientific-function" onclick="scientific('log')">
+                log
+            </button>
+
+            <button type="button" class="scientific scientific-function" onclick="scientific('ln')">
+                ln
+            </button>
+
+
+            <!-- Number Row 1 -->
+
+            <button type="button" class="num" onclick="numbers(this)">
+                7
+            </button>
+
+            <button type="button" class="num" onclick="numbers(this)">
+                8
+            </button>
+
+            <button type="button" class="num" onclick="numbers(this)">
+                9
+            </button>
+
+            <button type="button" class="operator" onclick="_op('÷')">
+                ÷
+            </button>
+
+            <button type="button" class="scientific scientific-extra" onclick="scientific('x²')">
+                x²
+            </button>
+
+
+            <!-- Number Row 2 -->
+
+            <button type="button" class="num" onclick="numbers(this)">
+                4
+            </button>
+
+            <button type="button" class="num" onclick="numbers(this)">
+                5
+            </button>
+
+            <button type="button" class="num" onclick="numbers(this)">
+                6
+            </button>
+
+            <button type="button" class="operator" onclick="_op('×')">
+                ×
+            </button>
+
+            <button type="button" class="scientific scientific-extra" onclick="scientific('√')">
+                √
+            </button>
+
+
+            <!-- Number Row 3 -->
+
+            <button type="button" class="num" onclick="numbers(this)">
+                1
+            </button>
+
+            <button type="button" class="num" onclick="numbers(this)">
+                2
+            </button>
+
+            <button type="button" class="num" onclick="numbers(this)">
+                3
+            </button>
+
+            <button type="button" class="operator" onclick="_op('−')">
+                −
+            </button>
+
+            <button type="button" class="equal operator" onclick="sum()" aria-label="Equals">
                 <i class="fa-solid fa-equals"></i>
             </button>
 
-            <!-- Row 6 -->
-            <button onclick="numbers(this)" class="wide num">0</button>
-            <button onclick="decimal()">.</button>
-            <button class="operator" onclick="_op('+')">+</button>
-            <button class="scientific" onclick="scientific('π')">π</button>
+
+            <!-- Number Row 4 -->
+
+            <button type="button" class="wide num" onclick="numbers(this)">
+                0
+            </button>
+
+            <button type="button" class="decimal" onclick="decimal()">
+                .
+            </button>
+
+            <button type="button" class="operator" onclick="_op('+')">
+                +
+            </button>
+
+            <button type="button" class="scientific scientific-extra" onclick="scientific('π')">
+                π
+            </button>
 
         </div>
 
-        <div class="footer">
+
+        <!-- Footer -->
+
+        <footer class="footer">
             POWERED BY MOHAMMAD KABIRI
+        </footer>
+
+    </main>
+
+
+    <!-- Panels Overlay -->
+
+    <div class="panel-overlay" id="panelOverlay" hidden></div>
+
+
+    <!-- History Panel -->
+
+    <aside class="history panel" id="historyPanel" aria-label="Calculation history" hidden>
+
+        <div class="panel-handle"></div>
+
+        <div class="history-header panel-header">
+
+            <div class="history-title">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                <div>
+
+                    <h3>History</h3>
+
+                    <p>Your previous calculations</p>
+
+                </div>
+
+            </div>
+
+            <button type="button" class="panel-close" id="closeHistory" aria-label="Close history">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
         </div>
 
-    </div>
+        <div id="historyList">
+
+            <p class="empty-history">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                <span>No calculations yet</span>
+
+            </p>
+
+        </div>
+
+        <button type="button" id="clearHistory" class="clear-history-btn">
+            <i class="fa-solid fa-trash-can"></i>
+
+            Clear all history
+        </button>
+
+    </aside>
+
+
+    <!-- Theme Panel -->
+
+    <aside class="theme-panel panel" id="themePanel" aria-label="Calculator appearance" hidden>
+
+        <div class="panel-handle"></div>
+
+        <div class="panel-header">
+
+            <div class="panel-title">
+
+                <i class="fa-solid fa-palette"></i>
+
+                <div>
+
+                    <h3>Appearance</h3>
+
+                    <p>Choose your calculator style</p>
+
+                </div>
+
+            </div>
+
+            <button type="button" class="panel-close" id="closeTheme" aria-label="Close appearance">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <!-- Theme Selection -->
+
+        <div class="theme-control">
+
+            <label for="themeSelect">
+                Calculator Theme
+            </label>
+
+            <select id="themeSelect" aria-label="Choose calculator theme">
+
+                <option value="midnight">
+                    Midnight Blue
+                </option>
+
+                <option value="emerald">
+                    Emerald
+                </option>
+
+                <option value="graphite">
+                    Graphite
+                </option>
+
+                <option value="mocha">
+                    Mocha
+                </option>
+
+                <option value="violet">
+                    Royal Violet
+                </option>
+
+                <option value="ocean">
+                    Ocean Teal
+                </option>
+
+                <option value="rose">
+                    Rosewood
+                </option>
+
+                <option value="light">
+                    Arctic Light
+                </option>
+
+                <option value="sandstone">
+                    Sandstone
+                </option>
+
+                <option value="forest">
+                    Forest
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- Visual Theme Cards -->
+
+        <div class="theme-grid">
+
+            <button type="button" class="theme-card" data-theme-choice="midnight">
+
+                <div class="theme-preview preview-midnight">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+                <span>Midnight Blue</span>
+
+                <i class="fa-solid fa-check theme-check"></i>
+
+            </button>
+
+
+            <button type="button" class="theme-card" data-theme-choice="emerald">
+
+                <div class="theme-preview preview-emerald">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+                <span>Emerald</span>
+
+                <i class="fa-solid fa-check theme-check"></i>
+
+            </button>
+
+
+            <button type="button" class="theme-card" data-theme-choice="graphite">
+
+                <div class="theme-preview preview-graphite">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+                <span>Graphite</span>
+
+                <i class="fa-solid fa-check theme-check"></i>
+
+            </button>
+
+
+            <button type="button" class="theme-card" data-theme-choice="mocha">
+
+                <div class="theme-preview preview-mocha">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+                <span>Mocha</span>
+
+                <i class="fa-solid fa-check theme-check"></i>
+
+            </button>
+
+
+            <button type="button" class="theme-card" data-theme-choice="violet">
+
+                <div class="theme-preview preview-violet">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+                <span>Royal Violet</span>
+
+                <i class="fa-solid fa-check theme-check"></i>
+
+            </button>
+
+
+            <button type="button" class="theme-card" data-theme-choice="ocean">
+
+                <div class="theme-preview preview-ocean">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+                <span>Ocean Teal</span>
+
+                <i class="fa-solid fa-check theme-check"></i>
+
+            </button>
+
+
+            <button type="button" class="theme-card" data-theme-choice="rose">
+
+                <div class="theme-preview preview-rose">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+                <span>Rosewood</span>
+
+                <i class="fa-solid fa-check theme-check"></i>
+
+            </button>
+
+
+            <button type="button" class="theme-card" data-theme-choice="light">
+
+                <div class="theme-preview preview-light">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+                <span>Arctic Light</span>
+
+                <i class="fa-solid fa-check theme-check"></i>
+
+            </button>
+
+
+            <button type="button" class="theme-card" data-theme-choice="sandstone">
+
+                <div class="theme-preview preview-sandstone">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+                <span>Sandstone</span>
+
+                <i class="fa-solid fa-check theme-check"></i>
+
+            </button>
+
+
+            <button type="button" class="theme-card" data-theme-choice="forest">
+
+                <div class="theme-preview preview-forest">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+                <span>Forest</span>
+
+                <i class="fa-solid fa-check theme-check"></i>
+
+            </button>
+
+        </div>
+
+
+        <button type="button" class="theme-done-btn" id="themeDone">
+            Done
+        </button>
+
+    </aside>
+
+
+    <!-- Theme Initialization -->
 
     <script>
+
         (() => {
-            const themeSelect = document.querySelector('#themeSelect');
-            const savedTheme = localStorage.getItem('calculator-theme') || 'midnight';
-            const availableThemes = ['midnight', 'light', 'emerald', 'rose'];
-            const initialTheme = availableThemes.includes(savedTheme) ? savedTheme : 'midnight';
+
+            const themeSelect = document.querySelector(
+                "#themeSelect"
+            );
+
+            const availableThemes = [
+
+                "midnight",
+                "emerald",
+                "graphite",
+                "mocha",
+                "violet",
+                "ocean",
+                "rose",
+                "light",
+                "sandstone",
+                "forest"
+
+            ];
+
+            const savedTheme = localStorage.getItem(
+                "calculator-theme"
+            ) || "midnight";
+
+            const initialTheme = availableThemes.includes(
+                savedTheme
+            ) ? savedTheme : "midnight";
 
             document.body.dataset.theme = initialTheme;
+
             themeSelect.value = initialTheme;
 
-            themeSelect.addEventListener('change', () => {
-                const selectedTheme = themeSelect.value;
-                document.body.dataset.theme = selectedTheme;
-                localStorage.setItem('calculator-theme', selectedTheme);
-            });
         })();
+
     </script>
+
+
+    <!-- Main JavaScript -->
+
     <script src="assets/js/script.js"></script>
+
 </body>
 
 </html>
